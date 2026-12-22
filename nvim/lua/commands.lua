@@ -17,7 +17,9 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("BufWritePre", {
 	callback = function()
-		vim.cmd([[silent %s/\s\+$//e]])
+		local view = vim.fn.winsaveview()
+		vim.cmd([[silent! keepjumps keeppatterns %s/\s\+$//e]])
+		vim.fn.winrestview(view)
 	end,
 })
 
@@ -41,27 +43,29 @@ vim.api.nvim_create_autocmd("CmdlineEnter", {
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(event)
-		local opts = { buffer = event.buf }
+		local opts = function(desc)
+			return { buffer = event.buf, desc = desc }
+		end
 
 		vim.keymap.set('n', "<leader>[", function()
 			vim.diagnostic.jump({ count = -1 })
-		end, opts)
+		end, opts("Previous problem"))
 
 		vim.keymap.set('n', "<leader>]", function()
-			vim.diagnostic.jump({ count= 1 })
-		end, opts)
+			vim.diagnostic.jump({ count = 1 })
+		end, opts("Next problem"))
 
 		vim.diagnostic.config { jump = { on_jump = vim.diagnostic.open_float } }
 
-		vim.keymap.set('i', "<a-/>", vim.lsp.buf.signature_help, opts)
+		vim.keymap.set('i', "<a-/>", vim.lsp.buf.signature_help, opts("Arguments"))
 
-		vim.keymap.set('n', "<leader>lh", vim.lsp.buf.hover, opts)
-		vim.keymap.set('n', "<leader>lr", vim.lsp.buf.rename, opts)
-		vim.keymap.set('n', "<leader>lf", vim.lsp.buf.references, opts)
-		vim.keymap.set('n', "<leader>li", vim.lsp.buf.implementation, opts)
-		vim.keymap.set('n', "<leader>ld", vim.lsp.buf.definition, opts)
-		vim.keymap.set('n', "<leader>lg", vim.lsp.buf.declaration, opts)
-		vim.keymap.set('n', "<leader><cr>", vim.lsp.buf.code_action, opts)
+		vim.keymap.set('n', "<leader>lh", vim.lsp.buf.hover, opts("Docs"))
+		vim.keymap.set('n', "<leader>lr", vim.lsp.buf.rename, opts("Rename"))
+		vim.keymap.set('n', "<leader>lf", vim.lsp.buf.references, opts("References"))
+		vim.keymap.set('n', "<leader>li", vim.lsp.buf.implementation, opts("Implementation"))
+		vim.keymap.set('n', "<leader>ld", vim.lsp.buf.definition, opts("Definition"))
+		vim.keymap.set('n', "<leader>lg", vim.lsp.buf.declaration, opts("Declaration"))
+		vim.keymap.set('n', "<leader><cr>", vim.lsp.buf.code_action, opts("Fix"))
 	end,
 })
 

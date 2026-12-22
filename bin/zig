@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Keeps everything Zig generates in the project's bin folder: programs directly
+# in bin, and the cache in bin/cache. Runs in place of the real zig, which can't
+# be told this once for every project.
+zig=/usr/bin/zig
+
+# The project is the closest folder up that has a build.zig, like zig does it
+root=$PWD
+while [ "$root" != / ] && [ ! -e "$root/build.zig" ]; do
+	root=$(dirname "$root")
+done
+
+for ((i = 1; i < $#; i++)); do
+	if [ "${!i}" = -- ]; then
+		break
+	elif [ "${!i}" = --build-file ]; then
+		next=$((i + 1))
+		root=$(dirname "$(realpath "${!next}")")
+	fi
+done
+
+if [ -e "$root/build.zig" ]; then
+	export ZIG_LOCAL_CACHE_DIR=$root/bin/cache
+
+	if [ "$1" = build ]; then
+		shift
+		exec "$zig" build --prefix "$root/bin" --prefix-exe-dir . "$@"
+	fi
+fi
+
+exec "$zig" "$@"

@@ -17,7 +17,7 @@ M.setup = function()
 		},
 	})
 
-	-- Only in files, not in the tree, pickers or terminals
+	-- Only in files, not in pickers or terminals
 	vim.api.nvim_create_autocmd({ "FileType", "TermOpen" }, {
 		callback = function(event)
 			vim.b[event.buf].miniindentscope_disable = vim.bo[event.buf].buftype ~= ""

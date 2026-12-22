@@ -29,10 +29,3 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true})
 
 hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-
--- Super + Escape hands every key to the focused window, for virtual machines.
--- Press it again to get your own keys back.
-hl.bind(mod .. " + Escape", hl.dsp.submap("passthrough"))
-hl.define_submap("passthrough", function()
-	hl.bind(mod .. " + Escape", hl.dsp.submap("reset"))
-end)

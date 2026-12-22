@@ -1,6 +1,3 @@
-vim.g.loaded_netrwPlugin = 1
-vim.g.loaded_netrw = 1
-
 vim.g.mapleader = " "
 
 require("settings")
@@ -11,7 +8,7 @@ require("statusline").setup()
 local package_path = vim.fn.stdpath("data") .. "/site/"
 local mini_path = package_path .. "pack/deps/start/mini.deps"
 
-if not vim.loop.fs_stat(mini_path) then
+if not vim.uv.fs_stat(mini_path) then
 	vim.cmd('echo "Installing `mini.deps`" | redraw')
 
 	vim.fn.system({
@@ -29,11 +26,13 @@ require("mini.deps").setup({ path = { package = package_path } })
 require("plugins.thm").setup()
 require("plugins.git").setup()
 require("plugins.ind").setup()
+require("plugins.key").setup()
 
 -- Workflow
-require("plugins.exp").setup()
 require("plugins.fzf").setup()
 
 -- Editor
+require("plugins.syn").setup()
+require("plugins.par").setup()
 require("plugins.lsp").setup()
 require("plugins.cmp").setup()

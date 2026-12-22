@@ -19,9 +19,6 @@ packages=(
 
 	# Programming
 	zig zls love raylib sdl_image sdl_ttf
-
-	# Virtual machines
-	qemu-desktop edk2-ovmf
 )
 
 # Only for Intel machines
@@ -76,8 +73,8 @@ done
 
 step "Neovim"
 # The first start downloads the plugins
-if [ ! -e "$HOME/.local/share/nvim/mason/bin/clangd" ]; then
-	nvim --headless "+MasonInstall clangd" +qa
+if [ ! -e "$HOME/.local/share/nvim/mason/bin/lua-language-server" ]; then
+	nvim --headless "+MasonInstall clangd lua-language-server" +qa
 	echo
 fi
 

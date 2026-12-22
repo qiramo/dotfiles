@@ -32,6 +32,9 @@ M.setup = function()
 					auto_insert = false,
 				},
 			},
+			documentation = {
+				auto_show = true,
+			},
 		},
 		sources = {
 			default = {
