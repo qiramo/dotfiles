@@ -16,6 +16,12 @@ vim.keymap.set('n', "<tab>j", "<c-w>j", { desc = "Window below" })
 vim.keymap.set('n', "<tab>k", "<c-w>k", { desc = "Window above" })
 vim.keymap.set('n', "<tab>l", "<c-w>l", { desc = "Window right" })
 
+-- Nvim's own explorer, at the current file. Mapping it directly would make nvim
+-- drop the explorer's own - key.
+vim.keymap.set('n', "<leader>e", function()
+	vim.api.nvim_feedkeys(vim.keycode("<Plug>(nvim-dir-up)"), "m", false)
+end, { desc = "Files here" })
+
 vim.keymap.set('n', "qo", "<cmd>copen<cr>")
 vim.keymap.set('n', "qq", "<cmd>cclose<cr>")
 vim.keymap.set('n', "qj", "<cmd>cnext<cr>")
