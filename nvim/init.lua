@@ -29,6 +29,7 @@ require("plugins.ind").setup()
 require("plugins.key").setup()
 
 -- Workflow
+require("plugins.exp").setup()
 require("plugins.fzf").setup()
 
 -- Editor
