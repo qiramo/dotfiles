@@ -1,0 +1,7 @@
+$include /etc/inputrc
+
+# Alt + h/j/k/l act as arrow keys, like in nvim
+"\eh": backward-char
+"\ej": next-history
+"\ek": previous-history
+"\el": forward-char

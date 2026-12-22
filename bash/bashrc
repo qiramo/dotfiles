@@ -1,0 +1,18 @@
+# Loaded for every interactive shell by a line at the end of /etc/bash.bashrc,
+# so that no bash files are needed in the home folder.
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# Keep these programs' files out of the home folder too
+export CLAUDE_CONFIG_DIR="$HOME/.config/claude"
+export INPUTRC="$HOME/.config/readline/inputrc"
+bind -f "$INPUTRC"
+
+PS1='\u \A \w ❯ '
+
+HISTSIZE=100
+
+HISTFILE=/dev/null
+HISTFILESIZE=0
+
+HISTCONTROL=ignoreboth:erasedups

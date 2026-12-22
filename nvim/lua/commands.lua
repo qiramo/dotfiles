@@ -23,7 +23,9 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.hl.on_yank({ timeout = 1000 })
+		-- hl_op was called on_yank before nvim 0.13
+		local highlight = vim.hl.hl_op or vim.hl.on_yank
+		highlight({ timeout = 1000 })
 	end,
 })
 
@@ -62,3 +64,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set('n', "<leader><cr>", vim.lsp.buf.code_action, opts)
 	end,
 })
+
+-- Pick up files that Claude or git changed. Unsaved edits are never replaced.
+vim.uv.new_timer():start(1000, 1000, vim.schedule_wrap(function()
+	if vim.fn.mode() ~= "c" and vim.fn.getcmdwintype() == "" then
+		vim.cmd("silent! checktime")
+	end
+end))

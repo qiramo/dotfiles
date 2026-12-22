@@ -29,18 +29,17 @@ M.setup = function()
 			"--completion-style=detailed",
 			"--all-scopes-completion=false",
 		},
-		filetypes = { "h", "c" },
+		filetypes = { "h", "hpp", "c", "cpp" },
 		root_markers = { "compile_commands.json" },
 	})
 
-	vim.lsp.config("gdscript", {
-		cmd = vim.lsp.rpc.connect("127.0.0.1", 6005),
-		filetypes = { "gd", "gdscript" },
-		root_markers = { "project.godot" },
+	vim.lsp.config("zls", {
+		cmd = { "zls" },
+		filetypes = { "zig", "zir" },
+		root_markers = { "build.zig", "zls.json", ".git" },
 	})
 
-	vim.lsp.enable("clangd")
-	vim.lsp.enable("gdscript")
+	vim.lsp.enable({ "clangd", "zls", })
 end
 
 return M

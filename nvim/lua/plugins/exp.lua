@@ -7,6 +7,9 @@ M.setup = function()
 	})
 
 	require("nvim-tree").setup({
+		git = {
+			enable = false,
+		},
 	})
 
 	local api = require("nvim-tree.api")

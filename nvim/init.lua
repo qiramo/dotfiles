@@ -6,6 +6,7 @@ vim.g.mapleader = " "
 require("settings")
 require("mappings")
 require("commands")
+require("statusline").setup()
 
 local package_path = vim.fn.stdpath("data") .. "/site/"
 local mini_path = package_path .. "pack/deps/start/mini.deps"
@@ -26,6 +27,8 @@ require("mini.deps").setup({ path = { package = package_path } })
 
 -- UI
 require("plugins.thm").setup()
+require("plugins.git").setup()
+require("plugins.ind").setup()
 
 -- Workflow
 require("plugins.exp").setup()

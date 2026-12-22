@@ -1,12 +1,11 @@
 local mod = "SUPER"
 
 local terminal = "kitty"
-local menu = "fuzzel"
-
-hl.bind(mod .. " + 0", hl.dsp.exec_cmd("systemctl suspend & hyprlock"))
+local browser = "firefox"
 
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mod .. " + P", hl.dsp.exec_cmd(menu))
+hl.bind(mod .. " + F", hl.dsp.exec_cmd(browser))
+hl.bind(mod .. " + Space", hl.dsp.exec_cmd("qs ipc call menu toggle"))
 
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 
@@ -18,6 +17,8 @@ for i = 1, 9 do
 	hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
+hl.bind(mod .. " + D", hl.dsp.focus({ workspace = "empty" }))
+
 hl.bind(mod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
 hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
@@ -28,3 +29,10 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true})
 
 hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+
+-- Super + Escape hands every key to the focused window, for virtual machines.
+-- Press it again to get your own keys back.
+hl.bind(mod .. " + Escape", hl.dsp.submap("passthrough"))
+hl.define_submap("passthrough", function()
+	hl.bind(mod .. " + Escape", hl.dsp.submap("reset"))
+end)

@@ -1,0 +1,15 @@
+# Ignore everything, then list what to track. New programs often put logins and
+# caches in here, so they stay out unless added on purpose.
+/*
+!/.gitignore
+!/bash/
+!/htop/
+!/hypr/
+!/kitty/
+!/nvim/
+!/quickshell/
+!/readline/
+!/themes/
+!/setup.sh
+!/theme.conf
+!/wallpaper.png
